@@ -275,7 +275,25 @@ body.frozen .lane-2,.lane-2:hover{animation-play-state:paused}
   .track,.lane-2{animation:none!important}
   .tile,.frame img,.frame::after{transition:none}
 }
-</style></head><body>
+</style>
+<style id="wb-32inch">
+/* ===== 32寸大屏适配：仅在 >=1600px 生效，手机端不受影响 ===== */
+@media (min-width:1600px){
+  /* 大屏远观看：粒子更亮、标题区字号更大 */
+  .sub,.isub,.tagline,.lede,[class*=sub]{
+    font-size:16px!important;letter-spacing:.24em!important;
+  }
+  .enter,.enterhint,#enter,button.enter{
+    font-size:30px!important;letter-spacing:.3em!important;
+  }
+}
+</style>
+<style id="wb-32inch-2">@media (min-width:1600px){
+          .ocean-kicker{font-size:17px!important;letter-spacing:.36em!important;margin-bottom:30px!important}
+          .ocean-title-px{transform:scale(1.18);margin-bottom:26px!important}
+          .ocean-sub{font-size:19px!important;letter-spacing:.2em!important;margin-bottom:44px!important}
+          #ocean .enter-wrap canvas{transform:scale(1.4)}
+        }</style></head><body>
 <div id="boot" style="position:fixed;inset:0;z-index:9999;background:#150C12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#E9D9DE;font:13px/1.6 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.18em">
 <div style="width:32px;height:32px;border:2px solid rgba(243,117,129,.3);border-top-color:#F37581;border-radius:50%;animation:_bs .9s linear infinite"></div>
 <div>正在载入纹样星图</div></div>
@@ -1215,7 +1233,7 @@ var HERO = [{"no":"07","name":"\u83f1\u5df4\u91d1\uff08\u5f85\u590d\u6838\uff09"
         p.vx += (hx-p.x)*0.014; p.vy += (hy-p.y)*0.014;
         p.vx *= 0.90; p.vy *= 0.90;
         p.x += p.vx; p.y += p.vy;
-        octx.globalAlpha = 0.50;
+        octx.globalAlpha = (window.innerWidth>=1600?0.82:0.50);
         octx.fillStyle = "rgb("+p.r+","+p.g+","+p.b+")";
         octx.fillRect(p.x-1, p.y-1, 2.2, 2.2);
       }
