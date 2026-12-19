@@ -277,6 +277,19 @@ body.frozen .lane-2,.lane-2:hover{animation-play-state:paused}
   .track,.lane-2{animation:none!important}
   .tile,.frame img,.frame::after{transition:none}
 }
+
+/* ============ 返回酉州寻遗小程序 ============ */
+#backYz{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:300;
+  display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;
+  border:1px solid rgba(226,166,107,.6);background:rgba(28,16,24,.86);color:var(--ink);
+  font:12px/1 "PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;letter-spacing:.05em;
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 20px rgba(0,0,0,.4);transition:background .25s,border-color .25s,color .25s,transform .15s}
+#backYz:hover,#backYz:focus-visible{background:var(--pr);border-color:var(--pr);color:#fff;outline:none}
+#backYz .bz-arr{color:var(--gold);font-weight:700}
+#backYz:hover .bz-arr,#backYz:focus-visible .bz-arr{color:#fff}
+#backYz:active{transform:translateY(1px)}
 </style></head><body>
 <div id="boot" style="position:fixed;inset:0;z-index:9999;background:#150C12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#E9D9DE;font:13px/1.6 'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.18em">
 <div style="width:32px;height:32px;border:2px solid rgba(243,117,129,.3);border-top-color:#F37581;border-radius:50%;animation:_bs .9s linear infinite"></div>
@@ -1729,4 +1742,23 @@ var HERO = [{"no":"01","name":"单八勾","ar":1.0,"pts":[[0.0,0.0,240,88,40],[0
   startOcean();
 })();
 </script><script>/* 重复图片运行时复用，减小体积 */addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-copy]').forEach(function(el){var src=document.querySelector('img[data-uid="'+el.getAttribute('data-copy')+'"]');if(src&&src.getAttribute('src'))el.setAttribute('src',src.getAttribute('src'));});});</script>
+<a id="backYz" href="https://lghtdaily-cloud.github.io/kuaiqiao-youzhou/" aria-label="返回酉州寻遗小程序"><span class="bz-arr">←</span><span>返回酉州寻遗小程序</span></a>
+<script>
+/* 返回酉州寻遗：小程序 web-view 内直接回退；从寻遗页面同源跳转过来的优先 history.back() 保留原状态；否则回寻遗主页。 */
+(function(){
+  var a=document.getElementById('backYz');
+  if(!a)return;
+  a.addEventListener('click',function(e){
+    try{
+      if(window.__wxjs_environment==='miniprogram'&&window.wx&&wx.miniProgram&&wx.miniProgram.navigateBack){
+        e.preventDefault();wx.miniProgram.navigateBack({delta:1});return;
+      }
+    }catch(_){}
+    try{
+      var same=!!document.referrer&&new URL(document.referrer,location.href).origin===location.origin;
+      if(same&&history.length>1){e.preventDefault();history.back();}
+    }catch(_){}
+  });
+})();
+</script>
 </body></html>
